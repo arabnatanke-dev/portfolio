@@ -51,18 +51,22 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
 
   // Restores local preferences after hydration without blocking the first render.
   useEffect(() => {
-    const savedLocale = window.localStorage.getItem("portfolio-locale");
-    const savedTheme = window.localStorage.getItem("portfolio-theme");
-    const preferredTheme = window.matchMedia("(prefers-color-scheme: light)")
-      .matches
-      ? "light"
-      : "dark";
+    const frameId = window.requestAnimationFrame(() => {
+      const savedLocale = window.localStorage.getItem("portfolio-locale");
+      const savedTheme = window.localStorage.getItem("portfolio-theme");
+      const preferredTheme = window.matchMedia("(prefers-color-scheme: light)")
+        .matches
+        ? "light"
+        : "dark";
 
-    if (savedLocale === "ru" || savedLocale === "en") {
-      setLocale(savedLocale);
-    }
+      if (savedLocale === "ru" || savedLocale === "en") {
+        setLocale(savedLocale);
+      }
 
-    setTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : preferredTheme);
+      setTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : preferredTheme);
+    });
+
+    return () => window.cancelAnimationFrame(frameId);
   }, []);
 
   // Synchronizes language and theme with the document for CSS and accessibility.
@@ -75,9 +79,11 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
 
   // Closes the mobile navigation after a route change.
   useEffect(() => {
-    setMenuOpen(false);
+    const frameId = window.requestAnimationFrame(() => setMenuOpen(false));
+    return () => window.cancelAnimationFrame(frameId);
   }, [pathname]);
 
+  // Memoizes the shared language state so consumers only update when it changes.
   const contextValue = useMemo(() => ({ locale, setLocale }), [locale]);
   const copy = labels[locale];
   const navItems = [
@@ -100,6 +106,11 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
   /** Scrolls the document back to the beginning with a gentle transition. */
   function scrollToTop() {
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /** Switches between the English and Russian interfaces. */
+  function toggleLocale() {
+    setLocale(locale === "en" ? "ru" : "en");
   }
 
   return (
@@ -137,7 +148,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
             <button
               className="language-button"
               type="button"
-              onClick={() => setLocale(locale === "en" ? "ru" : "en")}
+              onClick={toggleLocale}
               aria-label={locale === "en" ? "Переключить на русский" : "Switch to English"}
             >
               {locale === "en" ? "RU" : "EN"}

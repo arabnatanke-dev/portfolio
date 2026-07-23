@@ -15,6 +15,7 @@ export function ProjectsPage() {
   const { locale } = useSite();
   const [activeFilter, setActiveFilter] = useState<Filter>("All");
 
+  // Recomputes the archive only when the visitor selects a different filter.
   const visibleProjects = useMemo(() => {
     if (activeFilter === "All") {
       return projects;

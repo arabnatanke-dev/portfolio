@@ -172,13 +172,6 @@ function TypingLine() {
     return () => window.clearTimeout(timer);
   }, [deleting, phraseIndex, phrases, text]);
 
-  // Resets animation content when the visitor switches language.
-  useEffect(() => {
-    setText("");
-    setPhraseIndex(0);
-    setDeleting(false);
-  }, [locale]);
-
   return (
     <p className="typing-line">
       <span className="typing-prompt">&gt;</span> {text}
@@ -269,7 +262,8 @@ export function HomePage() {
               {copy.contact}
             </Link>
           </div>
-          <TypingLine />
+          {/* Remounts the typewriter when the language changes so its state starts cleanly. */}
+          <TypingLine key={locale} />
         </div>
         <div className="hero-orbit" aria-hidden="true">
           <div className="orbit-ring ring-one" />

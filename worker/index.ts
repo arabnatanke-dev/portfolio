@@ -26,13 +26,16 @@ interface ExecutionContext {
 // const imageConfig: ImageConfig = { dangerouslyAllowSVG: true };
 
 const worker = {
+  /** Routes image optimization requests and delegates every other request to vinext. */
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
     if (url.pathname === "/_vinext/image") {
       const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];
       return handleImageOptimization(request, {
+        // Loads the original image from the deployment's static asset binding.
         fetchAsset: (path) => env.ASSETS.fetch(new Request(new URL(path, request.url))),
+        // Applies the requested Cloudflare image transformation and returns its response.
         transformImage: async (body, { width, format, quality }) => {
           const result = await env.IMAGES.input(body).transform(width > 0 ? { width } : {}).output({ format, quality });
           return result.response();
