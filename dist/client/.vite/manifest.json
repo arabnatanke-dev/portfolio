@@ -1,0 +1,146 @@
+{
+  "_ProjectVisual-CHn_PTib.js": {
+    "file": "assets/ProjectVisual-CHn_PTib.js",
+    "name": "ProjectVisual",
+    "imports": [
+      "_framework-DjPHiq1u.js"
+    ]
+  },
+  "_framework-DjPHiq1u.js": {
+    "file": "assets/framework-DjPHiq1u.js",
+    "name": "framework",
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js"
+    ]
+  },
+  "_rolldown-runtime-S-ySWqyJ.js": {
+    "file": "assets/rolldown-runtime-S-ySWqyJ.js",
+    "name": "rolldown-runtime"
+  },
+  "app/components/AboutPage.tsx": {
+    "file": "assets/AboutPage-TAYFND3G.js",
+    "name": "AboutPage",
+    "src": "app/components/AboutPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "app/components/SiteProvider.tsx",
+      "_framework-DjPHiq1u.js"
+    ]
+  },
+  "app/components/ContactPage.tsx": {
+    "file": "assets/ContactPage-DsUFTjDK.js",
+    "name": "ContactPage",
+    "src": "app/components/ContactPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "app/components/SiteProvider.tsx",
+      "_framework-DjPHiq1u.js"
+    ]
+  },
+  "app/components/HomePage.tsx": {
+    "file": "assets/HomePage-C2fS0gvX.js",
+    "name": "HomePage",
+    "src": "app/components/HomePage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
+      "_ProjectVisual-CHn_PTib.js",
+      "app/components/SiteProvider.tsx",
+      "_framework-DjPHiq1u.js"
+    ]
+  },
+  "app/components/ProjectDetailPage.tsx": {
+    "file": "assets/ProjectDetailPage-D4-cTfyb.js",
+    "name": "ProjectDetailPage",
+    "src": "app/components/ProjectDetailPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_ProjectVisual-CHn_PTib.js",
+      "app/components/SiteProvider.tsx",
+      "_framework-DjPHiq1u.js"
+    ]
+  },
+  "app/components/ProjectsPage.tsx": {
+    "file": "assets/ProjectsPage-CHAP7J2q.js",
+    "name": "ProjectsPage",
+    "src": "app/components/ProjectsPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
+      "_ProjectVisual-CHn_PTib.js",
+      "app/components/SiteProvider.tsx",
+      "_framework-DjPHiq1u.js"
+    ]
+  },
+  "app/components/ResumePage.tsx": {
+    "file": "assets/ResumePage-C146mvTd.js",
+    "name": "ResumePage",
+    "src": "app/components/ResumePage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "app/components/SiteProvider.tsx",
+      "_framework-DjPHiq1u.js"
+    ]
+  },
+  "app/components/SiteProvider.tsx": {
+    "file": "assets/SiteProvider-Dfl9g2Qe.js",
+    "name": "SiteProvider",
+    "src": "app/components/SiteProvider.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
+      "virtual:vinext-app-browser-entry",
+      "_framework-DjPHiq1u.js"
+    ],
+    "dynamicImports": [
+      "node_modules/vinext/dist/shims/router.js"
+    ]
+  },
+  "node_modules/vinext/dist/shims/layout-segment-context.js": {
+    "file": "assets/layout-segment-context-LDKBSdI3.js",
+    "name": "layout-segment-context",
+    "src": "node_modules/vinext/dist/shims/layout-segment-context.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
+      "virtual:vinext-app-browser-entry",
+      "_framework-DjPHiq1u.js"
+    ]
+  },
+  "node_modules/vinext/dist/shims/router.js": {
+    "file": "assets/router-FU5VFYBo.js",
+    "name": "router",
+    "src": "node_modules/vinext/dist/shims/router.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
+      "virtual:vinext-app-browser-entry",
+      "app/components/SiteProvider.tsx",
+      "_framework-DjPHiq1u.js"
+    ],
+    "dynamicImports": [
+      "_framework-DjPHiq1u.js"
+    ]
+  },
+  "virtual:vinext-app-browser-entry": {
+    "file": "assets/index-BufoPFEa.js",
+    "name": "index",
+    "src": "virtual:vinext-app-browser-entry",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-S-ySWqyJ.js",
+      "_framework-DjPHiq1u.js"
+    ],
+    "dynamicImports": [
+      "app/components/HomePage.tsx",
+      "app/components/AboutPage.tsx",
+      "app/components/ContactPage.tsx",
+      "app/components/ProjectDetailPage.tsx",
+      "node_modules/vinext/dist/shims/layout-segment-context.js",
+      "virtual:vinext-app-browser-entry",
+      "app/components/ResumePage.tsx",
+      "app/components/ProjectsPage.tsx",
+      "app/components/SiteProvider.tsx"
+    ]
+  }
+}
