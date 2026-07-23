@@ -1,4 +1,4 @@
-# Hi, I'm Jean Mehdi 👋
+# Hi, I'm Abdulla Chukhray 👋
 
 ## Full-Stack Web Developer
 
